@@ -129,8 +129,19 @@ public class linkedlist02 {
     public int recSearch(int key){
         return helper(head, key);
     }
-    public void reverse(Node head){
-        
+    public void reverse(){
+        Node prev = null;
+        Node curr = tail = head;
+        Node next;
+
+        while(curr != null){
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+
+        head = prev;
     }
     public static void main(String[] args) {
         linkedlist02 ll = new linkedlist02();

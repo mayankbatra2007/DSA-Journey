@@ -131,18 +131,80 @@ public class linkedlist02 {
     }
     public void reverse(){
         Node prev = null;
-        Node curr = tail = head;
-        Node next;
+        Node curr = head;
 
         while(curr != null){
-            next = curr.next;
+            Node next = curr.next;
             curr.next = prev;
             prev = curr;
             curr = next;
         }
+    }// tc -> O(N)
+    public void removeNthFromEnd(int n){
+        int size = 0;
+        Node temp = head;
+        while(temp != null){
+            size++;
+            temp = temp.next;
+        }
+        if(size == n){
+            head = head.next;
+            return;
+        }
 
-        head = prev;
+        int dlIdx = size-n;
+        int i = 1;
+
+        temp = head;
+        while(i < dlIdx){
+            temp = temp.next;
+            i++;
+        }
+
+        temp.next = temp.next.next;
+    }// tc -> O(N)
+
+    public Node findMid(Node head){
+        Node slow = head;
+        Node fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next; // +1
+            fast = fast.next.next; // +2
+        }
+        return slow; // slow is mid
     }
+    public boolean checkPalindrome(){
+        if(head == null || head.next == null){
+            return true;
+        }
+
+        Node midNode = findMid(head);
+
+        // rev sec half
+        Node prev = null;
+        Node curr = midNode;
+        Node next;
+
+        while(curr != null){
+            next = curr.next;
+            curr = prev;
+            prev =  curr;
+            curr = next;
+        }
+
+        Node right = prev;
+        Node left = head;
+
+        while(right != null){
+            if(left.data != right.data){
+                return false;
+            }
+            left = left.next;
+            right = right.next;
+        }
+        return true;
+    }// tc -> O(N)
     public static void main(String[] args) {
         linkedlist02 ll = new linkedlist02();
         ll.print();
@@ -163,5 +225,8 @@ public class linkedlist02 {
         int ans = ll.itrSearch(3);
         System.out.println(ans);
         System.out.println(size);
+
+        ll.reverse();
+        ll.print();
     }
 }

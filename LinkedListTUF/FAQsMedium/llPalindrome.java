@@ -1,4 +1,6 @@
-package LinkedListTUF.LogicBuilding;
+package LinkedListTUF.FAQsMedium;
+
+// import LinkedListTUF.FAQsMedium.Node;
 
 public class llPalindrome {
     public static void main(String[] args) {

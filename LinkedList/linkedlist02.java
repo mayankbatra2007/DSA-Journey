@@ -205,6 +205,21 @@ public class linkedlist02 {
         }
         return true;
     }// tc -> O(N)
+
+    public boolean isCycle(){ // Floyds cycle algo
+        Node slow = head;
+        Node fast = head;
+
+        while(fast != null && fast.next != null){
+            slow = slow.next; // +1
+            fast = fast.next.next; // +2
+
+            if(slow == fast){
+                return true; // cycle exists
+            }
+        }
+        return false;
+    }// tc -> O(N)
     public static void main(String[] args) {
         linkedlist02 ll = new linkedlist02();
         ll.print();

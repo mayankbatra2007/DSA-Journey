@@ -16,3 +16,4 @@ public class linkedlist01 {
         // linkedlist01 ll = new linkedlist01();   
     }
 }
+// LL -> Linear DS
